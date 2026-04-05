@@ -1,0 +1,521 @@
+body {
+	font-family: Helvetica, sans-serif;
+	padding: 0;
+	margin: 0;
+	border: 0;
+}
+
+.clearfix:after {
+	content: ".";
+	display: block;
+	height: 0;
+	clear: both;
+	visibility: hidden;
+	line-height: 0;
+}
+
+.clearfix {
+	display: inline-block;
+}
+
+html[xmlns] .clearfix {
+	display: block;
+}
+
+* html .clearfix {
+	height: 1%;
+}
+
+#container {
+	width: 480px;
+	-webkit-perspective: 600;
+}
+
+#container.hidden {
+	display: none;
+}
+
+#container.landscape {
+	width: 800px;
+}
+
+#header-stroke {
+	position: relative;
+	z-index: 12;
+	height: 61px;
+	background: url(../img/bg_stroke.png) 0 60px no-repeat;
+}
+
+#header-bg {
+	position: relative;
+	z-index: 12;
+	height: 60px;
+	background: #fff url(../img/bg_header.gif) top left repeat-x;
+}
+
+#header {
+	background: url(../img/logo_android.gif) center 14px no-repeat;
+	height: 59px;
+	border-bottom: 1px solid #7d7d7e;
+	width: 100%;
+}
+
+#game {
+	position: relative;
+	overflow: hidden;
+	text-align: center;
+	background: url(../img/bg_game.gif) top left repeat-x;
+	height: 100%;
+}
+
+#blocker {
+	display: none;
+	position: absolute;
+	top: 0;
+	left: 0;
+	z-index: 10;
+	height: 100%;
+	width: 100%;
+	background: #000;
+	opacity: .000001;
+}
+
+#game.blocked #blocker {
+	display: block;
+}
+
+#winnersCard {
+	display: none;
+	position: absolute;
+	top: 60px;
+	left: 35px;
+	border: 5px solid #b4de3e;
+	width: 400px;
+	height: 555px;
+	padding-top: 25px;
+	-webkit-border-radius: 10px;
+	text-align: center;
+	background: url(../img/bg_win.png) top center no-repeat;
+}
+
+#winnersCard p {
+	margin: 0;
+	border: 0;
+	padding: 0;
+}
+
+#winnersImg {
+	padding: 23px 0 0;
+}
+
+#droidName {
+	position: absolute;
+	top: 377px;
+	left: 0;
+	width: 100%;
+	color: #d62a35;
+	font-size: 23px;
+	font-weight: bold;
+	line-height: 1;
+}
+
+p#winnersMessage {
+	position: absolute;
+	left: 0;
+	bottom: 85px;
+	padding: 0 55px;
+	width: 290px;
+	font-size: 17px;
+	font-weight: bold;
+	color: #404040;
+}
+
+#winnersCard p:last-child {
+	position: absolute;
+	left: 0;
+	bottom: 20px;
+	width: 100%;
+}
+
+#game.victory #blocker {
+	display: block;
+	background: url(../img/bg_blocker.png) top left repeat;
+	opacity: 1;
+}
+
+#game.victory #winnersCard {
+	display: block;
+}
+
+ul {
+	padding: 0;
+	list-style: none;
+	overflow: hidden;
+	margin: 18px 0 0 25px;
+}
+
+li {
+	float: left;
+	margin: 3px 20px 15px 0;
+	border: 0;
+	padding: 0;
+	height: 96px;
+	width: 92px;
+	-webkit-transform-style: preserve-3d;
+	-webkit-transition-property: -webkit-transform;
+}
+
+li.shuffleSlow {
+	-webkit-transition-duration: .6s;
+}
+
+li.shuffleMed {
+	-webkit-transition-duration: .4s;
+}
+
+li.shuffleFast {
+	-webkit-transition-duration: .2s;
+}
+
+.shuffling li {
+	-webkit-transform: rotateX(360deg);
+}
+
+li a {
+	display: block;
+	-webkit-transition-property: -webkit-transform;
+	-webkit-transition-duration: .25s;
+	position: absolute;
+	top: 0;
+	height: 96px;
+	width: 92px;
+}
+
+li a span {
+	width: 62px;
+	height: 74px;
+	position: relative;
+	display: block;
+	left: 15px;
+	top: 11px;
+}
+
+li a.front span {
+	background: transparent url(../img/droids.png) no-repeat 0 0;
+}
+
+li a.back span {
+	background: transparent url(../img/bg_android.png) no-repeat 0 0;
+}
+
+.black li a.back span {
+	background-position: left -73px;
+}
+
+.card1 a.front span {
+	background-position: 0 -76px;
+}
+
+.card2 a.front span {
+	background-position: 0 -152px;
+}
+
+.card3 a.front span {
+	background-position: 0 -228px;
+}
+
+.card4 a.front span {
+	background-position: 0 -304px;
+}
+
+.card5 a.front span {
+	background-position: 0 -380px;
+}
+
+.card6 a.front span {
+	background-position: 0 -456px;
+}
+
+.card7 a.front span {
+	background-position: 0 -532px;
+}
+
+.card8 a.front span {
+	background-position: 0 -608px;
+}
+
+.card9 a.front span {
+	background-position: 0 -684px;
+}
+
+.card10 a.front span {
+	background-position: 0 -760px;
+}
+
+.card11 a.front span {
+	background-position: 0 -836px;
+}
+
+li a {
+	background: url(../img/bg_card.png) top left no-repeat;
+}
+
+li .back {
+	z-index: 2;
+}
+
+li .front {
+	-webkit-transition-delay: .25s;
+	-webkit-transform: rotateY(270deg);
+	z-index: 1;
+}
+
+li.revealed .front {
+	-webkit-transform: rotateY(360deg);
+}
+
+li.revealed .back {
+	-webkit-transform: rotateY(90deg);
+}
+
+li.hiding .front {
+	-webkit-transition-delay: 0;
+}
+
+li.hiding .back {
+	-webkit-transition-delay: .25s;
+}
+
+li.hidden .front {
+	-webkit-transform: rotateY(270deg);
+}
+
+li.hidden .back {
+	-webkit-transform: rotateY(0deg);
+}
+
+#rules {
+	-webkit-transition-property: top;
+	-webkit-transition-delay: 0;
+	-webkit-transition-duration: .5s;
+	-webkit-border-bottom-left-radius: 10px;
+	-webkit-border-bottom-right-radius: 10px;
+	padding: 19px 24px 15px;
+	position: absolute;
+	top: -410px;
+	right: 43px;
+	width: 348px;
+	z-index: 11;
+	background: #070707 url(../img/bg_rules.png) top left repeat-x;
+	font-size: 20px;
+	color: #fff;
+	line-height: 1.4em;
+	-webkit-box-shadow: 1px 5px 5px #111;
+}
+
+#rules h1 {
+	margin: 0;
+	border: 0;
+	padding: 2px 0 12px;
+}
+
+#rules ul {
+	margin: 0;
+	padding: 0 0 50px 0;
+}
+
+#rules li {
+	float: none;
+	padding: 0 0 0 26px;
+	width: auto;
+	height: auto;
+	background: url(../img/ico_rules.gif) no-repeat -79px 7px;
+}
+
+#rules p {
+	padding: 0 5px 15px 0;
+	margin: 0;
+}
+
+#rules.show {
+	top: 60px;
+}
+
+#rules.hide {
+	top: -520px;
+}
+
+#rules-button {
+	float: right;
+	width: 103px;
+	height: 59px;
+	background: url(../img/ico_rules.gif) center -10px no-repeat;
+	cursor: pointer;
+	padding-top: 0;
+}
+
+#rules-button.rules-up {
+	background-position: center -75px;
+}
+
+.rules-start {
+	color: #595959;
+	font-size: 16px;
+	font-weight: bold;
+	text-transform: uppercase;
+	border: none;
+	-webkit-border-radius: 5px;
+	padding: 10px 10px;
+	margin: 0;
+	cursor: pointer;
+	position: absolute;
+	bottom: 20px;
+	right: 20px;
+	background: -webkit-gradient(linear, left top, left bottom, from(#fff), to(#bcbcbc));
+}
+
+#restart {
+	display: none;
+}
+
+#continue {
+	display: none;
+	right: 160px;
+}
+
+#playAgain {
+	width: 178px;
+	height: 33px;
+	border: 0;
+	background: url(../img/btn_playagain.gif) top left no-repeat;
+}
+
+.started .beforeStart {
+	display: none;
+}
+
+.started #start {
+	display: none;
+}
+
+.started #restart {
+	display: inline;
+}
+
+.started #continue {
+	display: inline;
+}
+
+#timer {
+	float: left;
+	padding: 14px 0 0 19px;
+}
+
+#timer #up {
+	font-size: 27px;
+	font-weight: bold;
+	color: #9d9d9d;
+}
+
+#timer #down {
+	font-size: 30px;
+	font-weight: bold;
+	color: #dd2a36;
+}
+
+.off {
+	display: none;
+}
+
+.landscape #header-stroke {
+	background: url(../img/bg_stroke.png) no-repeat 0 58px;
+}
+
+.landscape ul {
+	margin: 11px 0 0 36px;
+}
+
+.landscape li {
+	margin: 0 35px 11px 0;
+	height: 82px;
+}
+
+.landscape li a {
+	background-position: 0 -96px;
+}
+
+.landscape li a span {
+	top: 4px;
+	-webkit-transform: scale(0.9);
+}
+
+.landscape li .back,
+.landscape li .front {
+	height: 82px;
+}
+
+.landscape #rules {
+	width: 700px;
+	right: 25px;
+}
+
+.landscape #rules h1 {
+	padding: 0 0 5px;
+}
+
+.landscape #rules p {
+	padding: 0 0 7px;
+}
+
+.landscape #rules ul {
+	padding-bottom: 55px;
+}
+
+.landscape #rules li {
+	margin: 0;
+	padding-bottom: 7px;
+}
+
+.landscape #rules.hide {
+	top: -320px;
+}
+
+.landscape #winnersCard {
+	left: 109px;
+	top: 13px;
+	padding: 14px 0 0;
+	width: 568px;
+	height: 333px;
+	background-image: url(../img/bg_win_landscape.png);
+}
+
+.landscape #winnersImg {
+	padding: 10px 0 0;
+	height: 160px;
+}
+
+.landscape #droidName {
+	top: 224px;
+	font-size: 20px;
+}
+
+.landscape p#winnersMessage {
+	position: absolute;
+	left: 0;
+	bottom: 52px;
+	padding: 0 60px;
+	width: 448px;
+	font-size: 15px;
+}
+
+.landscape #winnersCard p:first-child img {
+	height: 29px;
+}
+
+.landscape #winnersCard p:last-child {
+	bottom: 8px;
+}
+
+.landscape #playAgain {
+	-webkit-transform: scale(0.87878787);
+}
